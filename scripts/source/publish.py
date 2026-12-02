@@ -51,7 +51,20 @@ def release_info(repo, tag):
     if 'HTTP 404' not in result.stderr:
         raise RuntimeError('Could not inspect Release: ' + result.stderr.strip())
     pages = json.loads(gh('api', '--paginate', '--slurp', f'repos/{repo}/releases?per_page=100'))
-    return next((r for page in pages for r in page if r['tag_name'] == tag), None)
+    listed = next((r for page in pages for r in page if r['tag_name'] == tag), None)
+    if listed is not None:
+        return listed
+    # A newly created draft can already be visible to the CLI's tag lookup
+    # while both REST lookups still omit it. Fetch the same REST shape by ID.
+    draft = subprocess.run(['gh', 'release', 'view', tag, '--repo', repo,
+                            '--json', 'databaseId', '--jq', '.databaseId'],
+                           text=True, capture_output=True)
+    if draft.returncode:
+        return None
+    release = json.loads(gh('api', f'repos/{repo}/releases/{int(draft.stdout)}'))
+    if release['tag_name'] != tag:
+        raise ValueError('Release ID resolved to a different tag')
+    return release
 
 
 def upload_verified(repo, tag, paths):

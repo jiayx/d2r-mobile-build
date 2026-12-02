@@ -1,8 +1,8 @@
 # Apple TV (experimental) / Apple TV（实验性）
 
-Requires **Apple TV 4K (3rd generation, A15), tvOS 26+**, and an Xbox / PlayStation / compatible gamepad. Siri Remote is not supported. Download the [Apple TV package](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.5-build.3.1-tvos). No physical-device testing.
+Requires **Apple TV 4K (3rd generation, A15), tvOS 26+**, and an Xbox / PlayStation / compatible gamepad. Siri Remote is not supported. Download the [Apple TV package](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.6-build.4.1-tvos). No physical-device testing.
 
-需要 **第三代 Apple TV 4K（A15）、tvOS 26+** 和 Xbox / PlayStation 等兼容手柄，不支持 Siri 遥控器。下载 [Apple TV 安装包](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.5-build.3.1-tvos)。未做真机测试。
+需要 **第三代 Apple TV 4K（A15）、tvOS 26+** 和 Xbox / PlayStation 等兼容手柄，不支持 Siri 遥控器。下载 [Apple TV 安装包](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.6-build.4.1-tvos)。未做真机测试。
 
 ## Build / 构建
 
@@ -12,8 +12,8 @@ Run **Build Apple TV (experimental)** with the following `prepared_input`. Leave
 
 ```json
 {
-  "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/tvos-prepared-v1-fe1fc6715bc34ce20ef9475811faf016362a459705758e9e486d454e70fb5dca/D2RMobile-TVPrepared.zip",
-  "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/tvos-prepared-v1-fe1fc6715bc34ce20ef9475811faf016362a459705758e9e486d454e70fb5dca/TVPrepared-SHA256SUMS.txt"
+  "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/tvos-prepared-v1-d740e8c846f9cd6e30f8ff59f6b1f9d4b6c095822aca288d8b553e7272d09582/D2RMobile-TVPrepared.zip",
+  "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/tvos-prepared-v1-d740e8c846f9cd6e30f8ff59f6b1f9d4b6c095822aca288d8b553e7272d09582/TVPrepared-SHA256SUMS.txt"
 }
 ```
 

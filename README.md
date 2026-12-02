@@ -13,8 +13,8 @@ Build iOS and macOS apps from [d2r-mobile](https://github.com/jhaizhou-ops/d2r-m
 
    ```json
    {
-     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-2ac64814c30e1227d8f09f75d42f6d4e832b2a9965fd1739d78aef7fdb184e73/D2RMobile-Prepared.zip",
-     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-2ac64814c30e1227d8f09f75d42f6d4e832b2a9965fd1739d78aef7fdb184e73/Prepared-SHA256SUMS.txt"
+     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-272aff65be30f78dd6f73aa85e8ad2d6bfd869246203b44a5499681ba6c1926c/D2RMobile-Prepared.zip",
+     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-272aff65be30f78dd6f73aa85e8ad2d6bfd869246203b44a5499681ba6c1926c/Prepared-SHA256SUMS.txt"
    }
    ```
 
@@ -22,8 +22,8 @@ Build iOS and macOS apps from [d2r-mobile](https://github.com/jhaizhou-ops/d2r-m
 
    ```json
    {
-     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-ba0635da60c32e1a1d7fe8779e6f29ad07b44016260cec038ebd96071ac2d2fd/D2RMobile-MacPrepared.zip",
-     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-ba0635da60c32e1a1d7fe8779e6f29ad07b44016260cec038ebd96071ac2d2fd/MacPrepared-SHA256SUMS.txt"
+     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-8ecbf3383879f86b03749563690e1371f6563a3ab0149744aa06f0f41b35a690/D2RMobile-MacPrepared.zip",
+     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-8ecbf3383879f86b03749563690e1371f6563a3ab0149744aa06f0f41b35a690/MacPrepared-SHA256SUMS.txt"
    }
    ```
 
@@ -119,6 +119,6 @@ Reuse your existing Mac prepared input configuration when updating. If the workf
 
 ## Apple TV (experimental)
 
-Download the [Apple TV package](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.5-build.3.1-tvos) or see [build and installation instructions](docs/TVOS.md). It targets Apple TV 4K (3rd generation, A15), tvOS 26+, and an extended gamepad. No physical-device testing; saves are stored in purgeable Caches.
+Download the [Apple TV package](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.6-build.4.1-tvos) or see [build and installation instructions](docs/TVOS.md). It targets Apple TV 4K (3rd generation, A15), tvOS 26+, and an extended gamepad. No physical-device testing; saves are stored in purgeable Caches.
 
 The TV prepared input (about 226 MB) is linked in the TV guide.

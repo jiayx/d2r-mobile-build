@@ -13,8 +13,8 @@
 
    ```json
    {
-     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-2ac64814c30e1227d8f09f75d42f6d4e832b2a9965fd1739d78aef7fdb184e73/D2RMobile-Prepared.zip",
-     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-2ac64814c30e1227d8f09f75d42f6d4e832b2a9965fd1739d78aef7fdb184e73/Prepared-SHA256SUMS.txt"
+     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-272aff65be30f78dd6f73aa85e8ad2d6bfd869246203b44a5499681ba6c1926c/D2RMobile-Prepared.zip",
+     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-272aff65be30f78dd6f73aa85e8ad2d6bfd869246203b44a5499681ba6c1926c/Prepared-SHA256SUMS.txt"
    }
    ```
 
@@ -22,8 +22,8 @@
 
    ```json
    {
-     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-ba0635da60c32e1a1d7fe8779e6f29ad07b44016260cec038ebd96071ac2d2fd/D2RMobile-MacPrepared.zip",
-     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-ba0635da60c32e1a1d7fe8779e6f29ad07b44016260cec038ebd96071ac2d2fd/MacPrepared-SHA256SUMS.txt"
+     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-8ecbf3383879f86b03749563690e1371f6563a3ab0149744aa06f0f41b35a690/D2RMobile-MacPrepared.zip",
+     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-8ecbf3383879f86b03749563690e1371f6563a3ab0149744aa06f0f41b35a690/MacPrepared-SHA256SUMS.txt"
    }
    ```
 
@@ -119,6 +119,6 @@ IPA 携带 `com.apple.developer.kernel.increased-memory-limit` 的 ad-hoc 权限
 
 ## Apple TV（实验性）
 
-下载 [Apple TV 安装包](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.5-build.3.1-tvos)，或按[构建和安装说明](docs/TVOS.md)自行构建。面向第三代 Apple TV 4K（A15）、tvOS 26+，需要扩展手柄。未进行真机测试；存档位于系统可清理的 Caches。
+下载 [Apple TV 安装包](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.6-build.4.1-tvos)，或按[构建和安装说明](docs/TVOS.md)自行构建。面向第三代 Apple TV 4K（A15）、tvOS 26+，需要扩展手柄。未进行真机测试；存档位于系统可清理的 Caches。
 
 TV 预处理输入约 226 MB，下载链接见 TV 说明。
