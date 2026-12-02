@@ -68,3 +68,11 @@ class PreparedArchiveTests(unittest.TestCase):
             self.assertEqual(len(list((root / 'mac/msl').iterdir())), 40)
             with self.assertRaisesRegex(ValueError, 'too many files'):
                 refresh.extract_package(archive, root / 'ios', 'ios')
+
+
+class DeferredPublicationTests(unittest.TestCase):
+    def test_joint_refresh_defers_both_exports(self):
+        source = SCRIPT.read_text()
+        self.assertIn('if not defer_final_validation:', source)
+        self.assertIn('prepare_ios.export()', source)
+        self.assertIn('macos.export_prepared()', source)

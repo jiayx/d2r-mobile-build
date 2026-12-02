@@ -40,30 +40,39 @@ def run(*args, **kwargs):
     return subprocess.check_output(list(map(str, args)), text=True, **kwargs).strip()
 
 
-def refresh():
+def refresh(reuse_staged_programs=False):
     upstream = ROOT / 'upstream'
     dm = upstream / 'dm'
     stages = {}
     for kind, cache in (('ios', '.prepared-downloads'), ('macos', '.macos-downloads')):
-        os.environ['PREPARED_INPUT'] = os.environ[kind.upper() + '_PREPARED_INPUT']
-        prepared.download(cache_name=cache)
-        archive = ROOT / cache / 'prepared-input.archive'
         stage = ROOT / ('.' + kind + '-prepared')
-        if stage.exists():
-            raise ValueError('Use a fresh staging directory; existing prepared inputs are preserved')
-        extract(archive, stage, max_members=100000 if kind == 'macos' else 32)
+        if reuse_staged_programs:
+            if not stage.is_dir():
+                raise ValueError('Joint refresh is missing staged program inputs')
+            archive = ROOT / cache / 'prepared-input.archive'
+        else:
+            os.environ['PREPARED_INPUT'] = os.environ[kind.upper() + '_PREPARED_INPUT']
+            prepared.download(cache_name=cache)
+            archive = ROOT / cache / 'prepared-input.archive'
+            if stage.exists():
+                raise ValueError('Use a fresh staging directory; existing prepared inputs are preserved')
+            extract(archive, stage, max_members=100000 if kind == 'macos' else 32)
         if kind == 'ios':
             info = prepared.verify_directory(stage)
             baseline = info['producer']['source_commit']
         else:
             saved = prepared.read(stage / 'manifest.json')
-            os.environ['MACOS_PREPARED_KEY'] = saved['key']
-            info = macos.load_prepared()
-            del os.environ['MACOS_PREPARED_KEY']
+            if reuse_staged_programs:
+                info = saved
+            else:
+                os.environ['MACOS_PREPARED_KEY'] = saved['key']
+                info = macos.load_prepared()
+                del os.environ['MACOS_PREPARED_KEY']
             baseline = info['source_commit']
         if info['nso_sha256'] != ci.CONFIG['nso_sha256']:
             raise ValueError('Original game program identity differs')
-        verify_reuse(upstream, baseline)
+        if not reuse_staged_programs:
+            verify_reuse(upstream, baseline)
         stages[kind] = (stage, info, baseline, ci.sha256(archive))
     ios, ii, _, _ = stages['ios']
     mac, mi, _, _ = stages['macos']

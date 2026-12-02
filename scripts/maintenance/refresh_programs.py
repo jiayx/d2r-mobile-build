@@ -50,7 +50,7 @@ def extract_package(archive, destination, kind):
     extract(archive, destination, max_members=100000 if kind == 'macos' else 32)
 
 
-def refresh():
+def refresh(defer_final_validation=False):
     upstream = ROOT / 'upstream'
     originals = ROOT / 'recovered-input/ExeFS'
     for name, expected in ci.CONFIG['nso_sha256'].items():
@@ -132,7 +132,8 @@ def refresh():
                                     'sha256': ci.sha256(destination / name)} for name in info['files']}
             prepared.write(destination / 'prepared.json', info)
             os.environ['IOS_PREPARED_KEY'] = info['prepare_key']
-            prepare_ios.cached()
+            if not defer_final_validation:
+                prepare_ios.cached()
         else:
             # The entire product directory is regenerated, including gates/fixups/evidence.
             shutil.rmtree(destination / 'product')
@@ -143,10 +144,12 @@ def refresh():
             info['files'] = {p.relative_to(destination).as_posix(): ci.sha256(p)
                              for p in sorted(destination.rglob('*')) if p.is_file() and p.name != 'manifest.json'}
             prepared.write(destination / 'manifest.json', info)
-            macos.load_prepared()
+            if not defer_final_validation:
+                macos.load_prepared()
     # Publish only after both platforms' inputs have passed validation.
-    prepare_ios.export()
-    macos.export_prepared()
+    if not defer_final_validation:
+        prepare_ios.export()
+        macos.export_prepared()
     prepared.write(ROOT / 'outputs/program-refresh-report.json', evidence)
 
 
