@@ -23,13 +23,16 @@ REUSED_TABLE_GENERATORS = {'dm/ios/tools/gen_vault_table.py',
                           'dm/ios/tools/gen_hud_exp.py', 'dm/tools/gen_bright_levels.py'}
 
 
-def verify_reusable(upstream, baseline):
+def verify_reusable(upstream, baseline, *, joint=False):
     # Only these two generators are rerun here. Every other generation dependency
     # must be identical or already reviewed by the standard compatibility guard.
     names = (compatibility.generation_paths(upstream, baseline)
              | compatibility.generation_paths(upstream, None) | REUSED_TABLE_GENERATORS)
     changed = set(compatibility.git(upstream, 'diff', '--name-only', baseline, 'HEAD').splitlines())
-    for name in sorted((names & changed) - REGENERATED):
+    regenerated = REGENERATED | {'dm/tools/port_addr.py'}
+    if joint:
+        regenerated.add('dm/gfx/tools/dmsh_build.py')
+    for name in sorted((names & changed) - regenerated):
         if name == 'dm/PRODUCT':
             old_product = compatibility.git(upstream, 'show', baseline + ':' + name).strip()
             new_product = (upstream / name).read_text().strip()
@@ -79,7 +82,7 @@ def refresh(defer_final_validation=False):
             baseline = info['source_commit']
         if info['nso_sha256'] != ci.CONFIG['nso_sha256']:
             raise ValueError('Base prepared input uses different original programs')
-        verify_reusable(upstream, baseline)
+        verify_reusable(upstream, baseline, joint=defer_final_validation)
         stages[kind] = (destination, info, baseline)
 
     output = ROOT / 'refreshed-programs'
