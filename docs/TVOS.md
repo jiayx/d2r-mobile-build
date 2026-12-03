@@ -1,8 +1,8 @@
 # Apple TV (experimental) / Apple TV（实验性）
 
-Requires **Apple TV 4K (3rd generation, A15), tvOS 26+**, and an Xbox / PlayStation / compatible gamepad. Siri Remote is not supported. Download the [Apple TV package](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.6-build.4.1-tvos). No physical-device testing.
+Requires **Apple TV 4K (3rd generation, A15), tvOS 26+**, and an Xbox / PlayStation / compatible gamepad. Siri Remote is not supported. Download the [Apple TV package](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.7-build.5.1-tvos). No physical-device testing.
 
-需要 **第三代 Apple TV 4K（A15）、tvOS 26+** 和 Xbox / PlayStation 等兼容手柄，不支持 Siri 遥控器。下载 [Apple TV 安装包](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.6-build.4.1-tvos)。未做真机测试。
+需要 **第三代 Apple TV 4K（A15）、tvOS 26+** 和 Xbox / PlayStation 等兼容手柄，不支持 Siri 遥控器。下载 [Apple TV 安装包](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.7-build.5.1-tvos)。未做真机测试。
 
 ## Build / 构建
 
@@ -12,8 +12,8 @@ Run **Build Apple TV (experimental)** with the following `prepared_input`. Leave
 
 ```json
 {
-  "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/tvos-prepared-v1-d740e8c846f9cd6e30f8ff59f6b1f9d4b6c095822aca288d8b553e7272d09582/D2RMobile-TVPrepared.zip",
-  "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/tvos-prepared-v1-d740e8c846f9cd6e30f8ff59f6b1f9d4b6c095822aca288d8b553e7272d09582/TVPrepared-SHA256SUMS.txt"
+  "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/tvos-prepared-v1-a68d9339bdf829b835d194fbd0fe428005c5188822753f9dd0f95c37e7251075/D2RMobile-TVPrepared.zip",
+  "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/tvos-prepared-v1-a68d9339bdf829b835d194fbd0fe428005c5188822753f9dd0f95c37e7251075/TVPrepared-SHA256SUMS.txt"
 }
 ```
 
@@ -31,9 +31,9 @@ Sign the IPA for your Apple TV with a tvOS-capable signing account, then deploy 
 
 使用支持 tvOS 的签名账号为 Apple TV 签名，再通过 Xcode 设备工具安装。详见[上游 TV 说明](https://github.com/jhaizhou-ops/d2r-mobile/blob/main/dm/tvos/README.md)。
 
-Download Data and Legacy from the [resource links](../README.md), then copy these files into the app data container. The TV app has no resource import UI.
+For the TV build, use Switch 1.0.34.0 (PC 3.3.94012) game files. Download Data and Legacy from the [resource links](../README.md), then copy these files into the app data container. The TV app has no resource import UI.
 
-从[资源入口](../README.zh-CN.md)下载 Data 和 Legacy，再将下列文件放入 App 数据容器。TV App 没有资源导入界面。
+TV 版使用 Switch 1.0.34.0（PC 3.3.94012）的游戏文件。从[资源入口](../README.zh-CN.md)下载 Data 和 Legacy，再将下列文件放入 App 数据容器。TV App 没有资源导入界面。
 
 | Relative path / 相对路径 | Content / 内容 |
 |---|---|

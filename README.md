@@ -13,8 +13,8 @@ Build iOS and macOS apps from [d2r-mobile](https://github.com/jhaizhou-ops/d2r-m
 
    ```json
    {
-     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-272aff65be30f78dd6f73aa85e8ad2d6bfd869246203b44a5499681ba6c1926c/D2RMobile-Prepared.zip",
-     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-272aff65be30f78dd6f73aa85e8ad2d6bfd869246203b44a5499681ba6c1926c/Prepared-SHA256SUMS.txt"
+     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-a84cc45c3da14e5702c7657d4163f8ad358e57ee6ebc19b89c99c92b6836f95e/D2RMobile-Prepared.zip",
+     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-a84cc45c3da14e5702c7657d4163f8ad358e57ee6ebc19b89c99c92b6836f95e/Prepared-SHA256SUMS.txt"
    }
    ```
 
@@ -22,8 +22,8 @@ Build iOS and macOS apps from [d2r-mobile](https://github.com/jhaizhou-ops/d2r-m
 
    ```json
    {
-     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-8ecbf3383879f86b03749563690e1371f6563a3ab0149744aa06f0f41b35a690/D2RMobile-MacPrepared.zip",
-     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-8ecbf3383879f86b03749563690e1371f6563a3ab0149744aa06f0f41b35a690/MacPrepared-SHA256SUMS.txt"
+     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-76ee9210b6f6024cecdb1b53437d9d47a3d8ac2b2705e60a80e4949383ec1f86/D2RMobile-MacPrepared.zip",
+     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-76ee9210b6f6024cecdb1b53437d9d47a3d8ac2b2705e60a80e4949383ec1f86/MacPrepared-SHA256SUMS.txt"
    }
    ```
 
@@ -49,7 +49,7 @@ After the build, download from your repository’s **Releases**:
 | `D2RMobile-<version>-build.<run>.<attempt>-ios18.ipa` | iOS 18–25 |
 | `SHA256SUMS.txt`, `build-report.json` | Checksums and build details |
 
-Download [Data](https://github.com/jiayx/d2r-mobile-build/releases/tag/data-3.3.94012-97a2ada74145114ff8364bdc51a756408ef0c6d332e58fefe68eb0ee2b7c4a31) and, for A14–A16 devices, the [Legacy Device Pack](https://github.com/jiayx/d2r-mobile-build/releases/tag/legacy-3.3.94012-3e82ab6dec4dee197c05cfc558f60d794e62394f4d843c908c2b91837fa6f9ce) from the resource Releases. Verify the attached SHA-256 checksums. The app download does not include them.
+These builds use Switch 1.0.34.0 (PC 3.3.94012) game files. Download [Data](https://github.com/jiayx/d2r-mobile-build/releases/tag/data-3.3.94012-97a2ada74145114ff8364bdc51a756408ef0c6d332e58fefe68eb0ee2b7c4a31) and, for A14–A16 devices, the [Legacy Device Pack](https://github.com/jiayx/d2r-mobile-build/releases/tag/legacy-3.3.94012-3e82ab6dec4dee197c05cfc558f60d794e62394f4d843c908c2b91837fa6f9ce) from the resource Releases. Verify the attached SHA-256 checksums. The app download does not include them.
 
 Resource packages:
 
@@ -119,6 +119,6 @@ Reuse your existing Mac prepared input configuration when updating. If the workf
 
 ## Apple TV (experimental)
 
-Download the [Apple TV package](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.6-build.4.1-tvos) or see [build and installation instructions](docs/TVOS.md). It targets Apple TV 4K (3rd generation, A15), tvOS 26+, and an extended gamepad. No physical-device testing; saves are stored in purgeable Caches.
+Download the [Apple TV package](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.7-build.5.1-tvos) or see [build and installation instructions](docs/TVOS.md). It targets Apple TV 4K (3rd generation, A15), tvOS 26+, and an extended gamepad. No physical-device testing; saves are stored in purgeable Caches.
 
 The TV prepared input (about 226 MB) is linked in the TV guide.
