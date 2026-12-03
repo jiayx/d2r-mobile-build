@@ -20,6 +20,12 @@ def expected_programs(upstream):
         if not match or match[2] in checksums:
             raise ValueError('Invalid upstream ExeFS checksum table in setup.sh')
         checksums[match[2]] = match[1].lower()
+    if set(checksums) == {'sdk', 'subsdk0'}:
+        # The distributed Data/Legacy inputs use the 1.0.34.0 game program.
+        # Newer sources check each supported main separately in a case arm.
+        matches = re.findall(r'(?m)^\s*([a-f0-9]{64})\) ok "ExeFS/main（1\.0\.34\.0）";;\s*$', source)
+        if len(matches) == 1:
+            checksums['main'] = matches[0]
     if set(checksums) != {'main', 'sdk', 'subsdk0'}:
         raise ValueError('Incomplete upstream ExeFS checksum table in setup.sh')
     return checksums
