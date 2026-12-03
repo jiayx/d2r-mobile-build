@@ -81,6 +81,15 @@ def resource_sizes():
     src = (ROOT / 'upstream/dm/host/romfs_validate.c').read_text()
     names = re.search(r'static const char \*need\[\] = \{(.*?)\};', src, re.S)
     sizes = re.search(r'static const long long size\[\] = \{(.*?)\};', src, re.S)
+    if sizes is None:
+        # Upstream reports the game version associated with the selected size row.
+        table = re.search(r'static const long long sizes\[\]\[\d+\] = \{(.*?)\};', src, re.S)
+        version = re.search(r'size == sizes\[(\d+)\] \? "1\.0\.34\.0"', src)
+        if table and version:
+            rows = list(re.finditer(r'\{([\s\d,]+)\}', table.group(1)))
+            index = int(version.group(1))
+            if index < len(rows):
+                sizes = rows[index]
     if names is None or sizes is None:
         raise ValueError('Cannot read upstream resource table')
     files = re.findall(r'"([^"]+\.data)"', names.group(1))
