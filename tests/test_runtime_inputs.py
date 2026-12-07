@@ -8,7 +8,7 @@ from unittest.mock import patch
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).parents[1] / 'scripts'))
-from source.compatibility import COMPATIBLE_GENERATORS, verify_generation
+from source.compatibility import COMPATIBLE_GENERATORS, prepared_chain_header, verify_generation
 from source.romfs_input import create, restore
 from fixtures import source
 
@@ -95,6 +95,31 @@ class RuntimeInputTests(unittest.TestCase):
                 allowed.remove(hashlib.sha256(original).hexdigest())
                 with self.assertRaisesRegex(ValueError, 'updated prepared package'):
                     verify_generation(upstream, commit)
+
+
+class PreparedChainTests(unittest.TestCase):
+    def test_reviewed_builder_restored_after_header_generation(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            scripts = repo / 'dm/gfx/tools'
+            scripts.mkdir(parents=True)
+            builder = scripts / 'dmsh_build.py'
+            builder.write_bytes(b'old')
+            chain = scripts / 'dmsh_chain.py'
+            chain.write_text("from pathlib import Path\nprint(Path(__file__).with_name('dmsh_build.py').read_text())\n")
+            subprocess.run(['git', 'init', '-q'], cwd=repo, check=True)
+            subprocess.run(['git', 'add', '.'], cwd=repo, check=True)
+            subprocess.run(['git', '-c', 'user.name=test', '-c', 'user.email=test@example.org',
+                            'commit', '-qm', 'fixture'], cwd=repo, check=True)
+            builder.write_bytes(b'new')
+            allowed = {hashlib.sha256(data).hexdigest() for data in (b'old', b'new')}
+            with patch.dict(COMPATIBLE_GENERATORS, {'dm/gfx/tools/dmsh_build.py': allowed}):
+                self.assertEqual(prepared_chain_header(repo, 'HEAD'), 'old')
+                self.assertEqual(builder.read_bytes(), b'new')
+                builder.write_bytes(b'unreviewed')
+                with self.assertRaisesRegex(ValueError, 'new prepared package'):
+                    prepared_chain_header(repo, 'HEAD')
 
 
 class InterfaceCacheTests(unittest.TestCase):

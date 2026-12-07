@@ -1,4 +1,5 @@
 """Track source dependencies for prepared payloads and generated interface resources."""
+from contextlib import ExitStack
 import ast
 import hashlib
 from pathlib import Path
@@ -14,6 +15,11 @@ SCRIPTS = ('dm/tools/patch_nso.py', 'dm/tools/guest_dylib.py',
 # Reviewed generator revisions that can consume the same prepared output.
 # Keep exact content hashes: an unrelated edit must still require new inputs.
 COMPATIBLE_GENERATORS = {
+    # A concurrent mkdir on Samba may report FileExistsError. Shader output is unchanged.
+    'dm/gfx/tools/dmsh_build.py': {
+        '434dc18f229ccd6401f129333b554e3e084e6f201c7c1a0a381c9cd89d623f6b',
+        'a1edfbfee720a0dd714c2357ff8bd602b8fdfb07544d88158d27276027bc7b03',
+    },
     # Translator failure diagnostics changed; shader-chain header generation is unchanged.
     'dm/gfx/tools/dmsh_chain.py': {
         '1af7bca12c4edab58103988fb5c89326da1b63ce5dded4c4d7548aa5f50cd795',
@@ -138,18 +144,19 @@ def verify_generation(upstream, baseline):
 def prepared_chain_header(upstream, baseline):
     """Generate the header for a verified prepared chain, retaining current source."""
     upstream = Path(upstream)
-    name = 'dm/gfx/tools/dmsh_chain.py'
-    path = upstream / name
-    current = path.read_bytes()
-    original = git(upstream, 'show', baseline + ':' + name).encode()
-    if current != original:
-        allowed = COMPATIBLE_GENERATORS[name]
-        if hashlib.sha256(current).hexdigest() not in allowed or hashlib.sha256(original).hexdigest() not in allowed:
-            raise ValueError('Selected source shader chain script requires a new prepared package')
-    try:
-        if current != original:
+    chain = upstream / 'dm/gfx/tools/dmsh_chain.py'
+    with ExitStack() as restore:
+        for path in (chain, chain.with_name('dmsh_build.py')):
+            name = path.relative_to(upstream).as_posix()
+            if not path.exists() and name not in git(upstream, 'ls-tree', '--name-only', baseline, '--', name).splitlines():
+                continue
+            current = path.read_bytes()
+            original = git(upstream, 'show', baseline + ':' + name).encode()
+            if current == original:
+                continue
+            allowed = COMPATIBLE_GENERATORS[name]
+            if not all(hashlib.sha256(data).hexdigest() in allowed for data in (current, original)):
+                raise ValueError('Selected source shader chain script requires a new prepared package')
+            restore.callback(path.write_bytes, current)
             path.write_bytes(original)
-        return subprocess.check_output([sys.executable, str(path), '--header'], text=True).strip()
-    finally:
-        if current != original:
-            path.write_bytes(current)
+        return subprocess.check_output([sys.executable, str(chain), '--header'], text=True).strip()
