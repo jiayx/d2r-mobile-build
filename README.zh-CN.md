@@ -2,12 +2,11 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-在 GitHub Actions 中从 [d2r-mobile](https://github.com/jhaizhou-ops/d2r-mobile) 源码构建 iOS 和 macOS 应用。默认选择上游最新正式 Release，发布到自己的私有仓库。
+在 GitHub Actions 中从 [d2r-mobile](https://github.com/jhaizhou-ops/d2r-mobile) 源码构建 iOS 和 macOS 应用。默认选择上游最新正式 Release。
 
 ## 配置和构建
 
-1. 点击 [Use this template](https://github.com/jiayx/d2r-mobile-build/generate)，创建 **Private** 仓库。
-2. 在 **Actions** 中选择 **Build IPA**（iOS）或 **Build macOS**，点击 **Run workflow**，将对应平台的 JSON 粘贴到 **`prepared_input`**：
+1. 在 **Actions** 中选择 **Build IPA**（iOS）或 **Build macOS**，点击 **Run workflow**，将对应平台的 JSON 粘贴到 **`prepared_input`**：
 
    **Build IPA（iOS）**
 
@@ -31,7 +30,7 @@
 
    预处理包大小：iOS 约 **287 MB**，macOS 约 **292 MB**。
 
-3. 点击 **Run workflow**，完成后从 **Releases** 下载安装包。
+2. 点击 **Run workflow**，完成后从 **Releases** 下载安装包。
 
 - 默认直接运行，自动编译上游最新正式 Release。
 - 测试开发代码：`source_ref` 填 `main`、其他分支、标签或提交。
