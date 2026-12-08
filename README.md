@@ -2,45 +2,11 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-Build iOS and macOS apps from [d2r-mobile](https://github.com/jhaizhou-ops/d2r-mobile) source with GitHub Actions. Each run defaults to the latest official upstream Release.
-
-## Configure and build
-
-1. In **Actions**, select **Build IPA** (iOS) or **Build macOS**, click **Run workflow**, and paste the JSON for your platform into **`prepared_input`**:
-
-   **Build IPA (iOS)**
-
-   ```json
-   {
-     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-a84cc45c3da14e5702c7657d4163f8ad358e57ee6ebc19b89c99c92b6836f95e/D2RMobile-Prepared.zip",
-     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-a84cc45c3da14e5702c7657d4163f8ad358e57ee6ebc19b89c99c92b6836f95e/Prepared-SHA256SUMS.txt"
-   }
-   ```
-
-   **Build macOS**
-
-   ```json
-   {
-     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-76ee9210b6f6024cecdb1b53437d9d47a3d8ac2b2705e60a80e4949383ec1f86/D2RMobile-MacPrepared.zip",
-     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-76ee9210b6f6024cecdb1b53437d9d47a3d8ac2b2705e60a80e4949383ec1f86/MacPrepared-SHA256SUMS.txt"
-   }
-   ```
-
-   Prepared inputs are published as versioned GitHub Releases. Reuse these packages until the build reports that the selected upstream source needs newer inputs.
-
-   The prepared packages are approximately **287 MB for iOS** and **292 MB for macOS**.
-
-2. Click **Run workflow**. Download the completed packages from **Releases**.
-
-- Run with the defaults to compile the latest official upstream Release.
-- To test development code, set `source_ref` to `main`, another branch, a tag, or a commit.
-- To test your changes, set `source_repository` to your fork and `source_ref` to its branch. For private source repositories, add a **`SOURCE_TOKEN`** Secret with Contents read access to that repository.
-
-To prepare your own inputs, see [Generate an iOS prepared package](docs/PREPARED_INPUT.md#generate-an-ios-prepared-package) or [Generate a macOS prepared package](docs/MACOS_PREPARED_INPUT.md#generate-a-macos-prepared-package).
+Download the app and matching resources from [this project’s Releases](https://github.com/jiayx/d2r-mobile-build/releases). Choose your platform below for installation instructions.
 
 ## Download and use on iOS
 
-After the build, download from your repository’s **Releases**:
+Open the [iOS release](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.9-build.29.1) and choose the IPA for your iOS version under **Assets**.
 
 | File | Purpose |
 |---|---|
@@ -77,15 +43,13 @@ Device requirements: A14 / M1 or newer, with at least 6 GB of memory.
 
 In LiveContainer on an M1 iPad, if opening the character-name keyboard crashes the app, try the `-ios18.ipa` variant, which also runs on iPadOS 26 and later.
 
-## Update the IPA
+### Update the IPA
 
-Run **Build IPA** again to build the latest official upstream Release. Back up saves, keep the app identifier unchanged, and install over the existing app. Previously imported matching Data and Legacy resources remain reusable.
-
-Reuse your existing prepared input configuration when updating. If the workflow asks for a newer prepared package, update `prepared_input` and run it again.
+Download the matching IPA from the new iOS release. Back up saves, keep the app identifier unchanged, and install over the existing app. Previously imported matching Data and Legacy resources remain reusable.
 
 ## Download and use on macOS
 
-Run **Build macOS** with the macOS JSON configuration above. After the build, download the ZIP matching your Mac from your repository’s **Releases**:
+Open the [macOS release](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.9-build.28.2-macos) and choose the ZIP for your macOS version under **Assets**.
 
 | File | Purpose |
 |---|---|
@@ -108,16 +72,50 @@ Run **Build macOS** with the macOS JSON configuration above. After the build, do
 3. Open the app from **Applications**. If macOS blocks it because the developer cannot be verified, open **System Settings → Privacy & Security → Open Anyway**, then confirm **Open**. See Apple’s [instructions for opening an app you trust](https://support.apple.com/102445).
 4. When the app asks for resources, select the entire **`D2R Mobile Resources`** folder containing `data`. The app remembers this location. Metal shaders are included precompiled.
 
-## Update the macOS app
+### Update the macOS app
 
-Run **Build macOS** again with the macOS JSON configuration to build the latest official upstream Release. Quit the app and back up saves, then download and extract the ZIP for the same macOS 26 or macOS 15 app variant. Replace the existing `.app` in **Applications** with the new one.
+Quit the app and back up saves, then download and extract the new release’s ZIP for the same macOS 26 or macOS 15 app variant. Replace the existing `.app` in **Applications** with the new one.
 
 Keep the resource folder in the same location. Existing Data can be reused while the game resource version remains unchanged. The macOS 15 app uses its own save directory and can coexist with the macOS 26 app.
 
-Reuse your existing Mac prepared input configuration when updating. If the workflow asks for a newer Mac prepared package, update `prepared_input` and run it again.
-
 ## Apple TV (experimental)
 
-Download the [Apple TV package](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.9-build.7.1-tvos) or see [build and installation instructions](docs/TVOS.md). It targets Apple TV 4K (3rd generation, A15), tvOS 26+, and an extended gamepad. No physical-device testing; saves are stored in purgeable Caches.
+Download the device IPA and matching overlay from the [Apple TV release](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.9-build.7.1-tvos) and follow the [installation and resource import guide](docs/TVOS.md). It targets Apple TV 4K (3rd generation, A15), tvOS 26+, and an extended gamepad. No physical-device testing; saves are stored in purgeable Caches.
 
-The TV prepared input (about 226 MB) is linked in the TV guide.
+## Build from source with the template
+
+The workflows default to the latest official [d2r-mobile](https://github.com/jhaizhou-ops/d2r-mobile) source release.
+
+1. Click [Use this template](https://github.com/jiayx/d2r-mobile-build/generate) to create your own private repository.
+2. In your new repository’s **Actions**, select **Build IPA** (iOS) or **Build macOS**, click **Run workflow**, and paste the JSON for your platform into **`prepared_input`**:
+
+   **Build IPA (iOS)**
+
+   ```json
+   {
+     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-a84cc45c3da14e5702c7657d4163f8ad358e57ee6ebc19b89c99c92b6836f95e/D2RMobile-Prepared.zip",
+     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-a84cc45c3da14e5702c7657d4163f8ad358e57ee6ebc19b89c99c92b6836f95e/Prepared-SHA256SUMS.txt"
+   }
+   ```
+
+   **Build macOS**
+
+   ```json
+   {
+     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-76ee9210b6f6024cecdb1b53437d9d47a3d8ac2b2705e60a80e4949383ec1f86/D2RMobile-MacPrepared.zip",
+     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-76ee9210b6f6024cecdb1b53437d9d47a3d8ac2b2705e60a80e4949383ec1f86/MacPrepared-SHA256SUMS.txt"
+   }
+   ```
+
+   Prepared inputs are published as versioned GitHub Releases. Reuse these packages until the build reports that the selected upstream source needs newer inputs.
+
+   The prepared packages are approximately **287 MB for iOS** and **292 MB for macOS**.
+
+3. Click **Run workflow**. Download the completed packages from **Releases**.
+
+- To test development code, set `source_ref` to `main`, another branch, a tag, or a commit.
+- To test your changes, set `source_repository` to your fork and `source_ref` to its branch. For private source repositories, add a **`SOURCE_TOKEN`** Secret with Contents read access to that repository.
+
+To prepare your own inputs, see [Generate an iOS prepared package](docs/PREPARED_INPUT.md#generate-an-ios-prepared-package) or [Generate a macOS prepared package](docs/MACOS_PREPARED_INPUT.md#generate-a-macos-prepared-package).
+
+For the tvOS workflow and its prepared input (about 226 MB), see the [Apple TV build guide](docs/TVOS.md#build--构建).

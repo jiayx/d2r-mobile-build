@@ -4,26 +4,9 @@ Requires **Apple TV 4K (3rd generation, A15), tvOS 26+**, and an Xbox / PlayStat
 
 需要 **第三代 Apple TV 4K（A15）、tvOS 26+** 和 Xbox / PlayStation 等兼容手柄，不支持 Siri 遥控器。下载 [Apple TV 安装包](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.9-build.7.1-tvos)。未做真机测试。
 
-## Build / 构建
-
-Run **Build Apple TV (experimental)** with the following `prepared_input`. Leave `source_ref` empty to build the latest official upstream Release.
-
-运行 **Build Apple TV (experimental)**，填写以下 `prepared_input`。`source_ref` 留空构建上游最新正式 Release。
-
-```json
-{
-  "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/tvos-prepared-v1-a68d9339bdf829b835d194fbd0fe428005c5188822753f9dd0f95c37e7251075/D2RMobile-TVPrepared.zip",
-  "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/tvos-prepared-v1-a68d9339bdf829b835d194fbd0fe428005c5188822753f9dd0f95c37e7251075/TVPrepared-SHA256SUMS.txt"
-}
-```
-
 For an official upstream release, the Apple TV download contains an unsigned IPA, TV overlay, checksums and a build report.
 
 上游正式版对应的 Apple TV 下载包含未签名 IPA、TV 覆盖层、校验文件和构建报告。
-
-To generate a new prepared package, run **Prepare TV input** with iOS/Mac prepared input JSON and a `data_input` recovery run ID, for example `{"recovery_run_id":"41077361816"}`. The recovery run must contain an available `tvos-shader-input` artifact.
-
-需要生成新的预处理包时，运行 **Prepare TV input**，填写 iOS/Mac 预处理 JSON 和 `data_input` 恢复任务编号，例如 `{"recovery_run_id":"41077361816"}`。该任务须有可下载的 `tvos-shader-input` artifact。
 
 ## Install and import / 安装和资源导入
 
@@ -72,3 +55,20 @@ After all three transfers succeed, launch the app again. If one fails, retry tha
 If a transfer stalls, record the tool, the step (signing, installation, container transfer or launch), and the exact error. For an exit after launch, include the Apple TV device log.
 
 若进度卡住，请记录工具、具体阶段（签名、安装、容器导入或启动）及完整报错。若在启动后退出，请附 Apple TV 设备日志。
+
+## Build / 构建
+
+Run **Build Apple TV (experimental)** with the following `prepared_input`. Leave `source_ref` empty to build the latest official upstream Release.
+
+运行 **Build Apple TV (experimental)**，填写以下 `prepared_input`。`source_ref` 留空构建上游最新正式 Release。
+
+```json
+{
+  "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/tvos-prepared-v1-a68d9339bdf829b835d194fbd0fe428005c5188822753f9dd0f95c37e7251075/D2RMobile-TVPrepared.zip",
+  "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/tvos-prepared-v1-a68d9339bdf829b835d194fbd0fe428005c5188822753f9dd0f95c37e7251075/TVPrepared-SHA256SUMS.txt"
+}
+```
+
+To generate a new prepared package, run **Prepare TV input** with iOS/Mac prepared input JSON and a `data_input` recovery run ID, for example `{"recovery_run_id":"41077361816"}`. The recovery run must contain an available `tvos-shader-input` artifact.
+
+需要生成新的预处理包时，运行 **Prepare TV input**，填写 iOS/Mac 预处理 JSON 和 `data_input` 恢复任务编号，例如 `{"recovery_run_id":"41077361816"}`。该任务须有可下载的 `tvos-shader-input` artifact。

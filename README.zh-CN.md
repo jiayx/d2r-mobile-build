@@ -2,47 +2,13 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-在 GitHub Actions 中从 [d2r-mobile](https://github.com/jhaizhou-ops/d2r-mobile) 源码构建 iOS 和 macOS 应用。默认选择上游最新正式 Release。
-
-## 配置和构建
-
-1. 在 **Actions** 中选择 **Build IPA**（iOS）或 **Build macOS**，点击 **Run workflow**，将对应平台的 JSON 粘贴到 **`prepared_input`**：
-
-   **Build IPA（iOS）**
-
-   ```json
-   {
-     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-a84cc45c3da14e5702c7657d4163f8ad358e57ee6ebc19b89c99c92b6836f95e/D2RMobile-Prepared.zip",
-     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-a84cc45c3da14e5702c7657d4163f8ad358e57ee6ebc19b89c99c92b6836f95e/Prepared-SHA256SUMS.txt"
-   }
-   ```
-
-   **Build macOS**
-
-   ```json
-   {
-     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-76ee9210b6f6024cecdb1b53437d9d47a3d8ac2b2705e60a80e4949383ec1f86/D2RMobile-MacPrepared.zip",
-     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-76ee9210b6f6024cecdb1b53437d9d47a3d8ac2b2705e60a80e4949383ec1f86/MacPrepared-SHA256SUMS.txt"
-   }
-   ```
-
-   预处理包通过带版本标识的 GitHub Release 发布。日常更新复用这些包；仅当构建提示所选上游源码需要新输入时，再更换预处理包。
-
-   预处理包大小：iOS 约 **287 MB**，macOS 约 **292 MB**。
-
-2. 点击 **Run workflow**，完成后从 **Releases** 下载安装包。
-
-- 默认直接运行，自动编译上游最新正式 Release。
-- 测试开发代码：`source_ref` 填 `main`、其他分支、标签或提交。
-- 测试自己的修改：`source_repository` 填自己的 Fork，`source_ref` 填对应分支。私有源码仓库另配置 **`SOURCE_TOKEN`** Secret，授予该源码仓库 Contents 只读权限。
-
-需要自行准备输入时，见[生成 iOS 预处理包](docs/PREPARED_INPUT.zh-CN.md#生成-ios-预处理包)或 [生成 macOS 预处理包](docs/MACOS_PREPARED_INPUT.zh-CN.md#生成-macos-预处理包)。
+从[本项目的 Releases](https://github.com/jiayx/d2r-mobile-build/releases) 下载适合设备的安装包和配套资源。下文按 iOS、macOS 和 Apple TV 说明安装方法。
 
 ## iOS 下载和使用
 
 本次发布使用 Switch 1.0.34.0（PC 3.3.94012）的游戏文件。
 
-构建完成后，在自己仓库的 **Releases** 下载：
+打开 [iOS Release](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.9-build.29.1)，在 **Assets** 中按系统版本选择 IPA。
 
 | 文件 | 用途 |
 |---|---|
@@ -79,15 +45,13 @@ IPA 携带 `com.apple.developer.kernel.increased-memory-limit` 的 ad-hoc 权限
 
 在 M1 iPad 的 LiveContainer 中运行时，若弹出角色起名键盘导致崩溃，可尝试 `-ios18.ipa` 兼容版；它也能在 iPadOS 26 及以上运行。
 
-## 更新 IPA
+### 更新 IPA
 
-再次运行 **Build IPA** 即可构建上游最新正式 Release。更新 IPA 时备份存档，保持应用标识一致并覆盖安装，已导入的相同 Data 和 Legacy 可继续使用。
-
-更新时可继续使用原来的预处理包配置；若工作流提示需要新版预处理包，更新 `prepared_input` 后重新运行。
+从本项目的新版 iOS Release 下载对应 IPA。更新 IPA 时备份存档，保持应用标识一致并覆盖安装，已导入的相同 Data 和 Legacy 可继续使用。
 
 ## macOS 下载和使用
 
-使用上方 macOS 的 JSON 配置运行 **Build macOS**。构建完成后，在自己仓库的 **Releases** 下载适合当前 Mac 的 ZIP：
+打开 [macOS Release](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.9-build.28.2-macos)，在 **Assets** 中按系统版本选择 ZIP。
 
 | 文件 | 用途 |
 |---|---|
@@ -110,16 +74,50 @@ IPA 携带 `com.apple.developer.kernel.increased-memory-limit` 的 ad-hoc 权限
 3. 从“应用程序”打开 App。若系统提示无法验证开发者，进入 **系统设置 → 隐私与安全性 → 仍要打开**，再确认“打开”。详见 Apple 的[打开可信应用说明](https://support.apple.com/zh-cn/102445)。
 4. 应用提示选择资源时，选择包含 `data` 的整个 **`D2R Mobile Resources`** 文件夹。应用会记住这个位置，包内已包含预编译 Metal 着色器。
 
-## 更新 macOS 应用
+### 更新 macOS 应用
 
-再次运行 **Build macOS**，填写 macOS 的 JSON 配置，即可构建上游最新正式 Release。退出应用并备份存档。按原先使用的 macOS 26 版或 macOS 15 版下载对应 ZIP，解压后用新 `.app` 替换“应用程序”中的原应用。
+退出应用并备份存档。从新版 macOS Release 按原先使用的 macOS 26 版或 macOS 15 版下载对应 ZIP，解压后用新 `.app` 替换“应用程序”中的原应用。
 
 保持资源文件夹的位置不变，游戏资源版本未变时可继续复用已有 Data。macOS 15 版使用独立存档目录，可与 macOS 26 版并存。
 
-更新时可继续使用原来的 Mac 预处理包配置；若工作流提示需要新版 Mac 预处理包，更新 `prepared_input` 后重新运行。
-
 ## Apple TV（实验性）
 
-下载 [Apple TV 安装包](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.9-build.7.1-tvos)，或按[构建和安装说明](docs/TVOS.md)自行构建。面向第三代 Apple TV 4K（A15）、tvOS 26+，需要扩展手柄。未进行真机测试；存档位于系统可清理的 Caches。
+下载 [Apple TV 安装包](https://github.com/jiayx/d2r-mobile-build/releases/tag/v2.3.9-build.7.1-tvos)中的设备 IPA 和配套 overlay，并按[安装和资源导入说明](docs/TVOS.md)操作。面向第三代 Apple TV 4K（A15）、tvOS 26+，需要扩展手柄。未进行真机测试；存档位于系统可清理的 Caches。
 
-TV 预处理输入约 226 MB，下载链接见 TV 说明。
+## 用模板自行构建
+
+工作流默认使用 [d2r-mobile](https://github.com/jhaizhou-ops/d2r-mobile) 最新正式 Release 的源码。
+
+1. 点击 [Use this template](https://github.com/jiayx/d2r-mobile-build/generate)，创建自己的私有仓库。
+2. 在新仓库的 **Actions** 中选择 **Build IPA**（iOS）或 **Build macOS**，点击 **Run workflow**，将对应平台的 JSON 粘贴到 **`prepared_input`**：
+
+   **Build IPA（iOS）**
+
+   ```json
+   {
+     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-a84cc45c3da14e5702c7657d4163f8ad358e57ee6ebc19b89c99c92b6836f95e/D2RMobile-Prepared.zip",
+     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/ios-shader-refresh-v1-a84cc45c3da14e5702c7657d4163f8ad358e57ee6ebc19b89c99c92b6836f95e/Prepared-SHA256SUMS.txt"
+   }
+   ```
+
+   **Build macOS**
+
+   ```json
+   {
+     "url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-76ee9210b6f6024cecdb1b53437d9d47a3d8ac2b2705e60a80e4949383ec1f86/D2RMobile-MacPrepared.zip",
+     "sha256_url": "https://github.com/jiayx/d2r-mobile-build/releases/download/macos-shader-refresh-v1-76ee9210b6f6024cecdb1b53437d9d47a3d8ac2b2705e60a80e4949383ec1f86/MacPrepared-SHA256SUMS.txt"
+   }
+   ```
+
+   预处理包通过带版本标识的 GitHub Release 发布。日常更新复用这些包；仅当构建提示所选上游源码需要新输入时，再更换预处理包。
+
+   预处理包大小：iOS 约 **287 MB**，macOS 约 **292 MB**。
+
+3. 点击 **Run workflow**，完成后从 **Releases** 下载安装包。
+
+- 测试开发代码：`source_ref` 填 `main`、其他分支、标签或提交。
+- 测试自己的修改：`source_repository` 填自己的 Fork，`source_ref` 填对应分支。私有源码仓库另配置 **`SOURCE_TOKEN`** Secret，授予该源码仓库 Contents 只读权限。
+
+需要自行准备输入时，见[生成 iOS 预处理包](docs/PREPARED_INPUT.zh-CN.md#生成-ios-预处理包)或 [生成 macOS 预处理包](docs/MACOS_PREPARED_INPUT.zh-CN.md#生成-macos-预处理包)。
+
+自行构建 tvOS 的步骤和预处理输入（约 226 MB）见 [Apple TV 构建说明](docs/TVOS.md#build--构建)。
