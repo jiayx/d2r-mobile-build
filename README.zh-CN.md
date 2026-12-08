@@ -1,5 +1,7 @@
 # d2r-mobile 构建工作流
 
+本项目通过 GitHub Actions 从 [d2r-mobile](https://github.com/jhaizhou-ops/d2r-mobile) 的上游正式版源码构建并发布 iOS、macOS 和 Apple TV（tvOS 实验版）安装包，也提供可复用的构建工作流。
+
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 从[本项目的 Releases](https://github.com/jiayx/d2r-mobile-build/releases) 下载适合设备的安装包和配套资源。下文按 iOS、macOS 和 Apple TV 说明安装方法。

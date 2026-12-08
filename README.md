@@ -1,5 +1,7 @@
 # d2r-mobile build workflow
 
+This project uses GitHub Actions to build and publish iOS, macOS, and experimental Apple TV (tvOS) packages from official [d2r-mobile](https://github.com/jhaizhou-ops/d2r-mobile) source releases. You can also reuse the workflows to build your own packages.
+
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 Download the app and matching resources from [this project’s Releases](https://github.com/jiayx/d2r-mobile-build/releases). Choose your platform below for installation instructions.
